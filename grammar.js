@@ -209,10 +209,10 @@ module.exports = grammar({
       ')',
     ),
 
-    return_statement: $ => seq(
+    return_statement: $ => prec.right(seq(
       'return',
-      field('value', $._expression),
-    ),
+      optional(field('value', $._expression)),
+    )),
 
     break_statement: $ => 'break',
 
