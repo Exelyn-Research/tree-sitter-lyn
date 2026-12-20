@@ -1,0 +1,44 @@
+{
+  "name": "tree-sitter-lyn",
+  "version": "1.0.3",
+  "description": "Tree-sitter grammar for the Lyn programming language",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Exelyn-Research/tree-sitter-lyn"
+  },
+  "keywords": [
+    "tree-sitter",
+    "parser",
+    "lyn",
+    "syntax"
+  ],
+  "files": [
+    "grammar.js",
+    "src/**",
+    "queries/**",
+    "LICENSE",
+    "README.md"
+  ],
+  "tree-sitter": [
+    {
+      "scope": "source.lyn",
+      "file-types": [
+        "lyn"
+      ],
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm",
+      "injection-regex": "^lyn$"
+    }
+  ],
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.27.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

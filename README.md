@@ -1,0 +1,38 @@
+# tree-sitter-lyn
+
+Tree-sitter grammar for the [Lyn programming language](https://github.com/Exelyn-Research/lyn-lang), a compiled systems language with C99 output, ARC memory management, and `requires` / `ensures` / `invariant` contracts.
+
+The grammar follows the Lyn 1.0.3 syntax: imports, constants, structs with field invariants, functions with contracts, modules, generics, struct literals, lambdas with typed parameters, `if` expressions, `match`, range loops, pipelines, raw strings, and string interpolation.
+
+## Usage
+
+Add the grammar to a Tree-sitter-compatible editor. For Neovim with `nvim-treesitter`, register `lyn` as `source.lyn` and point it at this repository. The parser is generated from `grammar.js`; `src/parser.c` and `src/tree_sitter/` are checked in for direct C use.
+
+```lua
+vim.treesitter.language.register('lyn', 'lyn')
+```
+
+The highlight query is in `queries/highlights.scm`; `queries/locals.scm` provides local scope and definition captures.
+
+## Development
+
+```sh
+npm install
+npx tree-sitter generate
+npx tree-sitter test
+```
+
+The corpus in `test/corpus/core.txt` covers declarations, contracts, struct literals, capturing closures, generic types, channels, `match`, and control flow.
+
+## Syntax notes
+
+- Line comments use `//`; block comments use `/* ... */`.
+- Raw strings use `r"..."`, `r#"..."#`, through `r########"..."########`.
+- Contract clauses are `requires expr`, `ensures expr`, and struct `invariant expr`.
+- `old(expr)` and `result` are available in `ensures` clauses.
+- Type names begin with an uppercase letter; identifiers may use any case.
+- `chan<T>(capacity)` creates a channel, and `|| expr` is a zero-parameter lambda.
+
+## License
+
+Apache-2.0. See `LICENSE`.
