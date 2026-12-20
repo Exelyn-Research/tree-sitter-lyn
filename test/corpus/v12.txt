@@ -1,0 +1,150 @@
+==================
+v1.2 C FFI, cstr, ptr, and null
+==================
+
+import std.io
+
+@link("m")
+extern "C" fn cos(x: float) -> float
+
+@link("c")
+extern "C" fn strlen(s: cstr) -> int
+    requires s != null
+    ensures result >= 0
+
+fn main() -> int {
+    let p: ptr = null
+    let n = strlen("hello")
+    return n
+}
+
+---
+
+(source_file
+  (import_declaration
+    (dotted_name
+      (identifier)
+      (identifier)))
+  (function_declaration
+    (attribute
+      (identifier)
+      (string))
+    (string)
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (builtin_type))
+  (function_declaration
+    (attribute
+      (identifier)
+      (string))
+    (string)
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (builtin_type)))
+    (builtin_type)
+    (requires_clause
+      (pipeline_expression
+        (logical_or_expression
+          (logical_and_expression
+            (equality_expression
+              (comparison_expression
+                (range_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (identifier))))))))
+              (comparison_expression
+                (range_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (null_literal)))))))))))))
+    (ensures_clause
+      (pipeline_expression
+        (logical_or_expression
+          (logical_and_expression
+            (equality_expression
+              (comparison_expression
+                (range_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (identifier)))))))
+                (range_expression
+                  (additive_expression
+                    (multiplicative_expression
+                      (unary_expression
+                        (postfix_expression
+                          (primary_expression
+                            (integer))))))))))))))
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (builtin_type)
+    (block
+      (let_statement
+        (identifier)
+        (builtin_type)
+        (pipeline_expression
+          (logical_or_expression
+            (logical_and_expression
+              (equality_expression
+                (comparison_expression
+                  (range_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (null_literal)))))))))))))
+      (let_statement
+        (identifier)
+        (pipeline_expression
+          (logical_or_expression
+            (logical_and_expression
+              (equality_expression
+                (comparison_expression
+                  (range_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (identifier))
+                            (arguments
+                              (pipeline_expression
+                                (logical_or_expression
+                                  (logical_and_expression
+                                    (equality_expression
+                                      (comparison_expression
+                                        (range_expression
+                                          (additive_expression
+                                            (multiplicative_expression
+                                              (unary_expression
+                                                (postfix_expression
+                                                  (primary_expression
+                                                    (string))))))))))))))))))))))))
+      (return_statement
+        (pipeline_expression
+          (logical_or_expression
+            (logical_and_expression
+              (equality_expression
+                (comparison_expression
+                  (range_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (identifier))))))))))))))))

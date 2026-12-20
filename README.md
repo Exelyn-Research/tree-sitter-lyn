@@ -2,7 +2,7 @@
 
 Tree-sitter grammar for the [Lyn programming language](https://github.com/Exelyn-Research/lyn-lang), a compiled systems language with C99 output, ARC memory management, and `requires` / `ensures` / `invariant` contracts.
 
-The grammar follows the Lyn 1.1.0 syntax: imports, constants, structs with field invariants, functions with contracts, modules, generics, struct literals, lambdas with typed parameters and block bodies, `test` blocks, `if` expressions, `match`, range loops, pipelines, raw strings, and string interpolation.
+The grammar follows the Lyn 1.2.0 syntax: imports, constants, structs with field invariants, functions with contracts, modules, generics, struct literals, lambdas with typed parameters and block bodies, `test` blocks, C FFI declarations (`@link`, `extern "C"`, `cstr`, `ptr`, `null`), `if` expressions, `match`, range loops, pipelines, raw strings, and string interpolation.
 
 Repository: [Exelyn-Research/tree-sitter-lyn](https://github.com/Exelyn-Research/tree-sitter-lyn)
 
@@ -24,7 +24,7 @@ npx tree-sitter generate
 npx tree-sitter test
 ```
 
-The corpus in `test/corpus/core.txt` covers declarations, contracts, struct literals, capturing closures, generic types, channels, `match`, and control flow. `test/corpus/v11.txt` covers the v1.1 standard-library surface, `Mutex` / `ProcessOutput` / `Regex` / `WebSocket`, block-bodied lambdas, rate-limit setup, and inline `test` blocks.
+The corpus in `test/corpus/core.txt` covers declarations, contracts, struct literals, capturing closures, generic types, channels, `match`, and control flow. `test/corpus/v11.txt` covers the v1.1 standard-library surface, `Mutex` / `ProcessOutput` / `Regex` / `WebSocket`, block-bodied lambdas, rate-limit setup, and inline `test` blocks. `test/corpus/v12.txt` covers C FFI declarations and null pointer contracts.
 
 ## Syntax notes
 
@@ -35,7 +35,8 @@ The corpus in `test/corpus/core.txt` covers declarations, contracts, struct lite
 - Type names begin with an uppercase letter; identifiers may use any case.
 - `chan<T>(capacity)` creates a channel; `|| expr` and `|x: T| expr` are lambdas, and either body may be a block.
 - `test "name" { ... }` declares an inline test block.
-- `std.time`, `std.sync`, `std.process`, `std.regex`, and `std.log` are builtin modules in Lyn 1.1.0.
+- `@link("lib")` precedes `extern "C" fn` declarations; `cstr`, `ptr`, and `null` are built-in FFI types and literals.
+- `std.time`, `std.sync`, `std.process`, `std.regex`, and `std.log` are builtin modules in Lyn 1.2.0.
 
 ## License
 

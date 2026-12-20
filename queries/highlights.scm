@@ -13,6 +13,7 @@
 (float) @number.float
 (boolean) @boolean
 (none_literal) @constant.builtin
+(null_literal) @constant.builtin
 
 ; Declarations
 (function_declaration name: (identifier) @function)
@@ -24,6 +25,8 @@
 (const_declaration name: (identifier) @constant)
 (test_declaration name: (string) @string.special)
 (import_declaration module: (dotted_name (identifier) @namespace))
+(attribute name: (identifier) @keyword.directive)
+(attribute value: (string) @string.special)
 
 ; Types
 (builtin_type) @type.builtin
@@ -69,6 +72,7 @@
   "const"
   "import"
   "test"
+  "extern"
 ] @keyword
 
 [

@@ -69,7 +69,17 @@ module.exports = grammar({
       field('body', $.block),
     ),
 
+    attribute: $ => seq(
+      '@',
+      field('name', $.identifier),
+      '(',
+      optional(field('value', $.string)),
+      ')',
+    ),
+
     function_declaration: $ => seq(
+      repeat($.attribute),
+      optional(seq('extern', field('abi', $.string))),
       'fn',
       field('name', $.identifier),
       field('parameters', $.parameter_list),
@@ -286,6 +296,7 @@ module.exports = grammar({
       $.raw_string,
       $.boolean,
       $.none_literal,
+      $.null_literal,
       $.identifier,
       $.type_identifier,
       $.list_literal,
@@ -388,6 +399,9 @@ module.exports = grammar({
       'ProcessOutput',
       'Regex',
       'WebSocket',
+      'cstr',
+      'ptr',
+      'null',
     ),
 
     generic_type: $ => seq(
@@ -401,6 +415,8 @@ module.exports = grammar({
     boolean: $ => choice('true', 'false'),
 
     none_literal: $ => 'none',
+
+    null_literal: $ => 'null',
 
     integer: $ => token(choice(
       /0[xX][0-9A-Fa-f_]+/,
