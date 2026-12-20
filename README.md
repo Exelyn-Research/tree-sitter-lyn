@@ -4,6 +4,8 @@ Tree-sitter grammar for the [Lyn programming language](https://github.com/Exelyn
 
 The grammar follows the Lyn 1.0.3 syntax: imports, constants, structs with field invariants, functions with contracts, modules, generics, struct literals, lambdas with typed parameters, `if` expressions, `match`, range loops, pipelines, raw strings, and string interpolation.
 
+Repository: [Exelyn-Research/tree-sitter-lyn](https://github.com/Exelyn-Research/tree-sitter-lyn)
+
 ## Usage
 
 Add the grammar to a Tree-sitter-compatible editor. For Neovim with `nvim-treesitter`, register `lyn` as `source.lyn` and point it at this repository. The parser is generated from `grammar.js`; `src/parser.c` and `src/tree_sitter/` are checked in for direct C use.

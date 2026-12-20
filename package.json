@@ -7,6 +7,10 @@
     "type": "git",
     "url": "https://github.com/Exelyn-Research/tree-sitter-lyn"
   },
+  "homepage": "https://github.com/Exelyn-Research/tree-sitter-lyn#readme",
+  "bugs": {
+    "url": "https://github.com/Exelyn-Research/tree-sitter-lyn/issues"
+  },
   "keywords": [
     "tree-sitter",
     "parser",
