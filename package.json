@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-lyn",
-  "version": "1.0.3",
+  "version": "1.1.0",
   "description": "Tree-sitter grammar for the Lyn programming language",
   "license": "Apache-2.0",
   "repository": {

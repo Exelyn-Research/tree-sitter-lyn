@@ -22,6 +22,7 @@
 (field_initializer name: (identifier) @property)
 (let_statement name: (identifier) @variable)
 (const_declaration name: (identifier) @constant)
+(test_declaration name: (string) @string.special)
 (import_declaration module: (dotted_name (identifier) @namespace))
 
 ; Types
@@ -67,6 +68,7 @@
   "struct"
   "const"
   "import"
+  "test"
 ] @keyword
 
 [

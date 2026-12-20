@@ -31,6 +31,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "test_declaration"
+        },
+        {
+          "type": "SYMBOL",
           "name": "let_statement"
         }
       ]
@@ -222,6 +226,31 @@
           "content": {
             "type": "SYMBOL",
             "name": "_expression"
+          }
+        }
+      ]
+    },
+    "test_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "test"
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "string"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "body",
+          "content": {
+            "type": "SYMBOL",
+            "name": "block"
           }
         }
       ]
@@ -1719,8 +1748,17 @@
               "type": "FIELD",
               "name": "body",
               "content": {
-                "type": "SYMBOL",
-                "name": "_expression"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "block"
+                  }
+                ]
               }
             }
           ]
@@ -1785,8 +1823,17 @@
               "type": "FIELD",
               "name": "body",
               "content": {
-                "type": "SYMBOL",
-                "name": "_expression"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_expression"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "block"
+                  }
+                ]
               }
             }
           ]
@@ -1951,6 +1998,22 @@
         {
           "type": "STRING",
           "value": "Task"
+        },
+        {
+          "type": "STRING",
+          "value": "Mutex"
+        },
+        {
+          "type": "STRING",
+          "value": "ProcessOutput"
+        },
+        {
+          "type": "STRING",
+          "value": "Regex"
+        },
+        {
+          "type": "STRING",
+          "value": "WebSocket"
         }
       ]
     },

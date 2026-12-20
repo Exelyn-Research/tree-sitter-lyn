@@ -17,6 +17,7 @@ module.exports = grammar({
       $.const_declaration,
       $.struct_declaration,
       $.function_declaration,
+      $.test_declaration,
       $.let_statement,
     ),
 
@@ -60,6 +61,12 @@ module.exports = grammar({
     invariant_clause: $ => seq(
       'invariant',
       field('condition', $._expression),
+    ),
+
+    test_declaration: $ => seq(
+      'test',
+      field('name', $.string),
+      field('body', $.block),
     ),
 
     function_declaration: $ => seq(
@@ -327,7 +334,7 @@ module.exports = grammar({
     ),
 
     lambda: $ => choice(
-      seq('||', field('body', $._expression)),
+      seq('||', field('body', choice($._expression, $.block))),
       seq(
         '|',
         optional(seq(
@@ -336,7 +343,7 @@ module.exports = grammar({
           optional(','),
         )),
         '|',
-        field('body', $._expression),
+        field('body', choice($._expression, $.block)),
       ),
     ),
 
@@ -377,6 +384,10 @@ module.exports = grammar({
       'Response',
       'Fn',
       'Task',
+      'Mutex',
+      'ProcessOutput',
+      'Regex',
+      'WebSocket',
     ),
 
     generic_type: $ => seq(

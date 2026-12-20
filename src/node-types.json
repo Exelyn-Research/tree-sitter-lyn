@@ -686,6 +686,10 @@
         "required": true,
         "types": [
           {
+            "type": "block",
+            "named": true
+          },
+          {
             "type": "pipeline_expression",
             "named": true
           }
@@ -1229,6 +1233,10 @@
         {
           "type": "struct_declaration",
           "named": true
+        },
+        {
+          "type": "test_declaration",
+          "named": true
         }
       ]
     }
@@ -1306,6 +1314,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "test_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1526,6 +1560,18 @@
     "named": false
   },
   {
+    "type": "Mutex",
+    "named": false
+  },
+  {
+    "type": "ProcessOutput",
+    "named": false
+  },
+  {
+    "type": "Regex",
+    "named": false
+  },
+  {
     "type": "Request",
     "named": false
   },
@@ -1535,6 +1581,10 @@
   },
   {
     "type": "Task",
+    "named": false
+  },
+  {
+    "type": "WebSocket",
     "named": false
   },
   {
@@ -1717,6 +1767,10 @@
   },
   {
     "type": "struct",
+    "named": false
+  },
+  {
+    "type": "test",
     "named": false
   },
   {
