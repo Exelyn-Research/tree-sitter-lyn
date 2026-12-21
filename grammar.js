@@ -16,8 +16,11 @@ module.exports = grammar({
       $.import_declaration,
       $.const_declaration,
       $.struct_declaration,
+      $.trait_declaration,
+      $.impl_declaration,
       $.function_declaration,
       $.test_declaration,
+      $.cimport_declaration,
       $.let_statement,
     ),
 
@@ -77,11 +80,39 @@ module.exports = grammar({
       ')',
     ),
 
+    cimport_declaration: $ => seq(
+      '@',
+      'cimport',
+      '(',
+      field('header', $.string),
+      ')',
+      optional(';'),
+    ),
+
+    trait_declaration: $ => seq(
+      'trait',
+      field('name', $.type_identifier),
+      '{',
+      repeat($.function_declaration),
+      '}',
+    ),
+
+    impl_declaration: $ => seq(
+      'impl',
+      field('trait', $.type_identifier),
+      'for',
+      field('type', $.type_identifier),
+      '{',
+      repeat($.function_declaration),
+      '}',
+    ),
+
     function_declaration: $ => seq(
       repeat($.attribute),
       optional(seq('extern', field('abi', $.string))),
       'fn',
       field('name', $.identifier),
+      optional($.type_parameters),
       field('parameters', $.parameter_list),
       optional(seq('->', field('return_type', $._type))),
       repeat($._contract_clause),
@@ -98,10 +129,26 @@ module.exports = grammar({
       ')',
     ),
 
-    parameter: $ => seq(
+    parameter: $ => choice(
+      'self',
+      seq(
+        field('name', $.identifier),
+        ':',
+        field('type', $._type),
+      ),
+    ),
+
+    type_parameters: $ => seq(
+      '<',
+      $.type_parameter,
+      repeat(seq(',', $.type_parameter)),
+      '>',
+    ),
+
+    type_parameter: $ => seq(
       field('name', $.identifier),
       ':',
-      field('type', $._type),
+      field('bound', $.type_identifier),
     ),
 
     _contract_clause: $ => choice(
@@ -378,7 +425,10 @@ module.exports = grammar({
       $.builtin_type,
       $.type_identifier,
       $.generic_type,
+      $.dynamic_type,
     ),
+
+    dynamic_type: $ => seq('dyn', field('trait', $.type_identifier)),
 
     builtin_type: $ => choice(
       'int',

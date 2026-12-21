@@ -1,0 +1,172 @@
+==================
+v1.3 traits, impl, dyn, and C imports
+==================
+
+@cimport("math.h")
+
+trait Store {
+  fn get(self, key: str) -> str requires key != ""
+}
+
+impl Store for FileStore {
+  fn get(self, key: str) -> str { return key }
+}
+
+fn load<S: Store>(store: S) -> str {
+  return store.get("k")
+}
+
+fn main() -> int {
+  let backend: dyn Store = FileStore { root: "/data/" }
+  return 0
+}
+
+---
+
+(source_file
+  (cimport_declaration
+    (string))
+  (trait_declaration
+    (type_identifier)
+    (function_declaration
+      (identifier)
+      (parameter_list
+        (parameter)
+        (parameter
+          (identifier)
+          (builtin_type)))
+      (builtin_type)
+      (requires_clause
+        (pipeline_expression
+          (logical_or_expression
+            (logical_and_expression
+              (equality_expression
+                (comparison_expression
+                  (range_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (identifier))))))))
+                (comparison_expression
+                  (range_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (string)))))))))))))))
+  (impl_declaration
+    (type_identifier)
+    (type_identifier)
+    (function_declaration
+      (identifier)
+      (parameter_list
+        (parameter)
+        (parameter
+          (identifier)
+          (builtin_type)))
+      (builtin_type)
+      (block
+        (return_statement
+          (pipeline_expression
+            (logical_or_expression
+              (logical_and_expression
+                (equality_expression
+                  (comparison_expression
+                    (range_expression
+                      (additive_expression
+                        (multiplicative_expression
+                          (unary_expression
+                            (postfix_expression
+                              (primary_expression
+                                (identifier))))))))))))))))
+  (function_declaration
+    (identifier)
+    (type_parameters
+      (type_parameter
+        (identifier)
+        (type_identifier)))
+    (parameter_list
+      (parameter
+        (identifier)
+        (type_identifier)))
+    (builtin_type)
+    (block
+      (return_statement
+        (pipeline_expression
+          (logical_or_expression
+            (logical_and_expression
+              (equality_expression
+                (comparison_expression
+                  (range_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (identifier))
+                            (identifier)
+                            (arguments
+                              (pipeline_expression
+                                (logical_or_expression
+                                  (logical_and_expression
+                                    (equality_expression
+                                      (comparison_expression
+                                        (range_expression
+                                          (additive_expression
+                                            (multiplicative_expression
+                                              (unary_expression
+                                                (postfix_expression
+                                                  (primary_expression
+                                                    (string))))))))))))))))))))))))))
+  (function_declaration
+    (identifier)
+    (parameter_list)
+    (builtin_type)
+    (block
+      (let_statement
+        (identifier)
+        (dynamic_type
+          (type_identifier))
+        (pipeline_expression
+          (logical_or_expression
+            (logical_and_expression
+              (equality_expression
+                (comparison_expression
+                  (range_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (struct_literal
+                                (type_identifier)
+                                (field_initializer
+                                  (identifier)
+                                  (pipeline_expression
+                                    (logical_or_expression
+                                      (logical_and_expression
+                                        (equality_expression
+                                          (comparison_expression
+                                            (range_expression
+                                              (additive_expression
+                                                (multiplicative_expression
+                                                  (unary_expression
+                                                    (postfix_expression
+                                                      (primary_expression
+                                                        (string))))))))))))))))))))))))))
+      (return_statement
+        (pipeline_expression
+          (logical_or_expression
+            (logical_and_expression
+              (equality_expression
+                (comparison_expression
+                  (range_expression
+                    (additive_expression
+                      (multiplicative_expression
+                        (unary_expression
+                          (postfix_expression
+                            (primary_expression
+                              (integer))))))))))))))))

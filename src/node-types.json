@@ -195,11 +195,31 @@
             "named": true
           },
           {
+            "type": "dynamic_type",
+            "named": true
+          },
+          {
             "type": "generic_type",
             "named": true
           },
           {
             "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "cimport_declaration",
+    "named": true,
+    "fields": {
+      "header": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "string",
             "named": true
           }
         ]
@@ -241,6 +261,10 @@
         "types": [
           {
             "type": "builtin_type",
+            "named": true
+          },
+          {
+            "type": "dynamic_type",
             "named": true
           },
           {
@@ -316,6 +340,22 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "dynamic_type",
+    "named": true,
+    "fields": {
+      "trait": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -399,6 +439,10 @@
         "types": [
           {
             "type": "builtin_type",
+            "named": true
+          },
+          {
+            "type": "dynamic_type",
             "named": true
           },
           {
@@ -518,6 +562,10 @@
             "named": true
           },
           {
+            "type": "dynamic_type",
+            "named": true
+          },
+          {
             "type": "generic_type",
             "named": true
           },
@@ -547,6 +595,10 @@
         {
           "type": "requires_clause",
           "named": true
+        },
+        {
+          "type": "type_parameters",
+          "named": true
         }
       ]
     }
@@ -575,6 +627,10 @@
         "types": [
           {
             "type": "builtin_type",
+            "named": true
+          },
+          {
+            "type": "dynamic_type",
             "named": true
           },
           {
@@ -667,6 +723,42 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "impl_declaration",
+    "named": true,
+    "fields": {
+      "trait": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "function_declaration",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -767,6 +859,10 @@
         "types": [
           {
             "type": "builtin_type",
+            "named": true
+          },
+          {
+            "type": "dynamic_type",
             "named": true
           },
           {
@@ -968,7 +1064,7 @@
     "fields": {
       "name": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "identifier",
@@ -978,10 +1074,14 @@
       },
       "type": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "builtin_type",
+            "named": true
+          },
+          {
+            "type": "dynamic_type",
             "named": true
           },
           {
@@ -1264,11 +1364,19 @@
       "required": false,
       "types": [
         {
+          "type": "cimport_declaration",
+          "named": true
+        },
+        {
           "type": "const_declaration",
           "named": true
         },
         {
           "type": "function_declaration",
+          "named": true
+        },
+        {
+          "type": "impl_declaration",
           "named": true
         },
         {
@@ -1285,6 +1393,10 @@
         },
         {
           "type": "test_declaration",
+          "named": true
+        },
+        {
+          "type": "trait_declaration",
           "named": true
         }
       ]
@@ -1389,6 +1501,73 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "trait_declaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "function_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "type_parameter",
+    "named": true,
+    "fields": {
+      "bound": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "type_parameters",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "type_parameter",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1670,6 +1849,10 @@
     "named": false
   },
   {
+    "type": "cimport",
+    "named": false
+  },
+  {
     "type": "const",
     "named": false
   },
@@ -1679,6 +1862,10 @@
   },
   {
     "type": "cstr",
+    "named": false
+  },
+  {
+    "type": "dyn",
     "named": false
   },
   {
@@ -1727,6 +1914,10 @@
   },
   {
     "type": "if",
+    "named": false
+  },
+  {
+    "type": "impl",
     "named": false
   },
   {
@@ -1827,6 +2018,10 @@
     "named": false
   },
   {
+    "type": "self",
+    "named": false
+  },
+  {
     "type": "some",
     "named": false
   },
@@ -1840,6 +2035,10 @@
   },
   {
     "type": "test",
+    "named": false
+  },
+  {
+    "type": "trait",
     "named": false
   },
   {

@@ -19,6 +19,12 @@
 (function_declaration name: (identifier) @function)
 (parameter name: (identifier) @variable.parameter)
 (struct_declaration name: (type_identifier) @type)
+(trait_declaration name: (type_identifier) @type)
+(impl_declaration trait: (type_identifier) @type)
+(impl_declaration type: (type_identifier) @type)
+(dynamic_type trait: (type_identifier) @type)
+(type_parameter name: (identifier) @type.parameter)
+(cimport_declaration header: (string) @string.special)
 (field_declaration name: (identifier) @property)
 (field_initializer name: (identifier) @property)
 (let_statement name: (identifier) @variable)
@@ -69,6 +75,9 @@
   "match"
   "return"
   "struct"
+  "trait"
+  "impl"
+  "dyn"
   "const"
   "import"
   "test"
